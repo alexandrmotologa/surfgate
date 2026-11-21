@@ -1,0 +1,25 @@
+# surfgate configuration file
+
+proxy:
+  listen_addr: ":8600"
+  upstream_url: "https://api.openai.com/v1" # Or local LLM: http://localhost:11434/v1
+  search_backend: "duckduckgo"               # Options: duckduckgo, searxng, brave, cascade, local_docs, mock
+  max_sources: 5
+  max_tokens: 1500
+  search_timeout: 2500ms
+  force_search: false
+  citation_format: "footnote"                # Options: footnote ([^1]), xml (<citation id="N"/>), inline ([Title](url))
+  api_key: ""                               # Optional upstream API key
+
+search:
+  searxng_url: "http://localhost:8080"
+  brave_key: ""
+  local_docs_dir: "./docs"
+
+cockpit:
+  enabled: true
+  listen_addr: ":8686"
+
+cache:
+  max_entries: 1000
+  ttl: 6h

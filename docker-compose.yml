@@ -1,0 +1,39 @@
+services:
+  surfgate:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: surfgate
+    restart: unless-stopped
+    ports:
+      - "8600:8600"
+      - "8686:8686"
+    environment:
+      - SURFGATE_LISTEN=:8600
+      - SURFGATE_COCKPIT_LISTEN=:8686
+      - SURFGATE_SEARCH_BACKEND=searxng
+      - SURFGATE_SEARXNG_URL=http://searxng:8080
+      - SURFGATE_UPSTREAM=https://api.openai.com/v1
+    depends_on:
+      - searxng
+    networks:
+      - surfgate-net
+
+  searxng:
+    image: searxng/searxng:latest
+    container_name: searxng
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      - SEARXNG_BASE_URL=http://localhost:8080/
+      - UWSGI_WORKERS=4
+      - UWSGI_THREADS=4
+    volumes:
+      - ./deploy/searxng:/etc/searxng:rw
+    networks:
+      - surfgate-net
+
+networks:
+  surfgate-net:
+    driver: bridge
