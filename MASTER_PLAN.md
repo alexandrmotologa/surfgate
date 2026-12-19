@@ -182,7 +182,7 @@ surfgate cockpit --port 8686
 ## 6. Directory Structure
 
 ```
-B:\workgit\surfgate\
+surfgate/
 ├── cmd/
 │   └── surfgate/
 │       └── main.go                  # Main entry point & subcommands
